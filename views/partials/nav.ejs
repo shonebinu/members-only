@@ -1,0 +1,14 @@
+<header>
+  <div class="logo">
+    <h2><a href="/">Members Only</a></h2>
+  </div>
+  <nav>
+    <% if (isAuth) { %>
+      <a href="/new">New Post</a>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/signup">Signup</a>
+    <% } %>
+  </nav>
+</header>

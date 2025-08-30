@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Members Only</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <%- include('partials/nav.ejs') %>
+    <main class="form-container">
+      <h2>Sign Up</h2>
+      <form action="/signup" method="post">
+        <label>
+          <p>Name</p>
+          <input type="text" name="name" required placeholder="First and last name" maxlength="255"/>
+        </label>
+        <label>
+          <p>Email</p>
+          <input type="email" name="email" required placeholder="name@example.com" maxlength="255"/>
+        </label>
+        <label>
+          <p>Password</p>
+          <input type="password" name="password" minlength="8" maxlength="255" required placeholder="At least 8 characters" />
+        </label>
+        <label>
+          <p>Confirm Password</p>
+          <input type="password" name="confirm_password" minlength="8" maxlength="255" required placeholder="Confirm above password" />
+        </label>
+
+        <!-- Flash Messages -->
+        <div class="flash-messages">
+          <% if (messages.errors && messages.errors.length > 0) { %>
+            <% messages.errors.forEach(function(error) { %>
+              <p class="flash-error"><%= error %></p>
+            <% }); %>
+          <% } %>
+
+          <% if (messages.success && messages.success.length > 0) { %>
+            <% messages.success.forEach(function(msg) { %>
+              <p class="flash-success"><%= msg %></p>
+            <% }); %>
+          <% } %>
+        </div>
+
+        <div class="btn-container">
+          <button type="submit" class="accent-btn">Sign Up</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

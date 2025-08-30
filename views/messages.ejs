@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Members Only</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <%- include('partials/nav.ejs') %>
+    <main>
+       <!-- Flash Messages -->
+        <div class="flash-messages">
+          <% if (messages.errors && messages.errors.length > 0) { %>
+            <% messages.errors.forEach(function(error) { %>
+              <p class="flash-error"><%= error %></p>
+            <% }); %>
+          <% } %>
+
+          <% if (messages.success && messages.success.length > 0) { %>
+            <% messages.success.forEach(function(msg) { %>
+              <p class="flash-success"><%= msg %></p>
+            <% }); %>
+          <% } %>
+        </div>
+
+        <section class="messages-container">
+
+          <% if (user && user.membership_status === false) { %>
+            <div class="club-notification">
+              <span>To view author names, <a href="/join">join the club</a></span>
+            </div>               
+          <% } %>
+
+          <% if (user_messages && user_messages.length > 0) { %>
+            <% user_messages.forEach(function(msg) { %>
+              <div class="message">
+                <div>
+                  <p class="title"><%= msg.title %></p>
+                    <% if (user && user.membership_status === true) { %>
+                      <div>
+                        <% if (user && user.is_admin) { %>
+                          <a href="/delete/<%= msg.msg_id %>">Delete</a>
+                        <% } %> 
+                        <p class="date"><%= msg.created_at %></p>
+                      </div>
+                    <% } %>
+                </div>
+                <p class="author">
+                  <% if (user && user.membership_status === true) { %>
+                    <%= msg.author_name %>
+                  <% } else { %>
+                    *****
+                  <% } %>
+                </p>
+                <p class="msg-body"><%= msg.body %></p>
+              </div>
+            <% }); %>
+          <% } %>
+        </section>
+    </main>
+  </body>
+</html>
